@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureWeb Manager</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <span class="shield-icon">🛡️</span> SecureWeb <span class="badge">Manager</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <nav class="nav-bar" id="navBar">
+            <ul>
+                <li><a href="#modulo-registro" class="nav-link active">Registro</a></li>
+                <li><a href="#modulo-regex" class="nav-link">Motor RegExp</a></li>
+                <li><a href="#modulo-encriptacion" class="nav-link">Encriptación</a></li>
+                <li><a href="#modulo-cookies" class="nav-link">Gestión Cookies</a></li>
+                <li><a href="#modulo-storage" class="nav-link">Web Storage</a></li>
+                <li><a href="#modulo-dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#modulo-contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="welcomeBanner" class="welcome-banner hidden">
+        <div class="banner-content">
+            <h3 id="welcomeMessage">¡Bienvenido nuevamente!</h3>
+            <p><strong>Último acceso:</strong> <span id="cookieLastAccess">--/--/---- --:--</span> | <strong>Número de visitas:</strong> <span id="cookieVisits">0</span></p>
+        </div>
+    </div>
+
+    <main class="main-container">
+
+        <section id="modulo-registro" class="app-section">
+            <div class="section-header">
+                <h2>Módulo I & II: Registro Inteligente y Analizador de Seguridad</h2>
+                <p>Validación avanzada en tiempo real mediante expresiones regulares y métricas de entropía.</p>
+            </div>
+            
+            <div class="grid-layout">
+                <div class="card">
+                    <h3>Formulario de Registro</h3>
+                    <form id="registerForm" novalidate>
+                        <div class="form-group">
+                            <label for="regFullName">Nombre Completo:</label>
+                            <input type="text" id="regFullName" placeholder="Ej. Juan Carlos Pérez" required>
+                            <small class="error-msg" id="errFullName">Debe contener mínimo 2 palabras (solo letras) y 10 caracteres.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regEmail">Correo Electrónico Institucional:</label>
+                            <input type="email" id="regEmail" placeholder="usuario@dominio.com" required>
+                            <small class="error-msg" id="errEmail">❌ El correo no pertenece a un dominio permitido (gmail, hotmail, outlook, yahoo, edu.gt o empresas privadas).</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPhone">Número Telefónico (Guatemala):</label>
+                            <input type="tel" id="regPhone" placeholder="Ej. 55443322" required>
+                            <small class="error-msg" id="errPhone">❌ El teléfono debe contener 8 números.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regBirthDate">Fecha de Nacimiento:</label>
+                            <input type="date" id="regBirthDate" required>
+                            <small class="error-msg" id="errBirthDate">Campo requerido.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regDpi">DPI (Guatemala):</label>
+                            <input type="text" id="regDpi" placeholder="Ej. 2514 84512 0101" required>
+                            <small class="error-msg" id="errDpi">❌ Formato inválido. Debe contener 13 dígitos numéricos (CUI).</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regCarrera">Carrera:</label>
+                            <select id="regCarrera" required>
+                                <option value="" disabled selected>Selecciona tu carrera...</option>
+                                <option value="Bachillerato en Computación">Bachillerato en Computación</option>
+                                <option value="Bachillerato en Ciencias y Letras">Bachillerato en Ciencias y Letras</option>
+                                <option value="Perito Contador">Perito Contador</option>
+                                <option value="Secretariado Oficinista">Secretariado Bilingüe / Oficinista</option>
+                                <option value="Ingeniería de Software / Derecho">Carrera Universitaria / Otra</option>
+                            </select>
+                            <small class="error-msg" id="errCarrera">Selecciona una carrera de la lista.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regUsername">Nombre de Usuario:</label>
+                            <input type="text" id="regUsername" placeholder="Ej. jcarlos2026" required>
+                            <small class="error-msg" id="errUsername">De 8 a 15 caracteres. Debe iniciar con letra e incluir un número.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPassword">Contraseña:</label>
+                            <input type="password" id="regPassword" placeholder="••••••••••••" required>
+                            <div class="password-analyzer">
+                                <div class="strength-text">Fortaleza: <span id="strengthLabel" class="strength-weak">Débil</span></div>
+                                <div class="progress-bar-container">
+                                    <div id="strengthBar" class="progress-bar width-33 color-weak"></div>
+                                </div>
+                            </div>
+                            <small class="error-msg" id="errPassword">❌ La contraseña es demasiado débil (requiere mayúscula, minúscula, número y especial, min. 10 caracteres).</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regConfirmPassword">Confirmación de Contraseña:</label>
+                            <input type="password" id="regConfirmPassword" placeholder="••••••••••••" required>
+                            <small class="error-msg" id="errConfirmPassword">Las contraseñas no coinciden.</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Registrar Usuario</button>
+                    </form>
+                </div>
+
+                <div class="card flex-center-card">
+                    <h3>Acceso al Sistema (Simulación)</h3>
+                    <p class="text-muted">Inicia sesión con una cuenta registrada en localStorage para activar el Módulo V (Cookies).</p>
+                    <form id="loginForm" class="w-100" novalidate>
+                        <div class="form-group">
+                            <label for="logUsername">Usuario:</label>
+                            <input type="text" id="logUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logPassword">Contraseña:</label>
+                            <input type="password" id="logPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-block">Iniciar Sesión</button>
+                    </form>
+                    <div id="loginFeedback" class="login-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo-regex" class="app-section hidden">
+            <div class="section-header">
+                <h2>Módulo III: Motor de Expresiones Regulares Experimental</h2>
+                <p>Prueba e identifica patrones de texto en tiempo real usando métodos nativos (exec, test, replace).</p>
+            </div>
+
+            <div class="card">
+                <div class="form-group">
+                    <label for="regexPattern">Expresión Regular (Patrón):</label>
+                    <input type="text" id="regexPattern" placeholder="Ej: \d+" value="\d+">
+                </div>
+                <div class="form-group">
+                    <label for="regexFlags">Banderas (Flags):</label>
+                    <input type="text" id="regexFlags" placeholder="g, i, m" value="g">
+                </div>
+                <div class="form-group">
+                    <label for="regexText">Texto de Prueba:</label>
+                    <textarea id="regexText" rows="4" placeholder="Escribe aquí el texto donde buscar... Ej: Tengo 5 perros y 12 gatos"></textarea>
+                </div>
+                <div class="action-buttons">
+                    <button id="btnExecuteRegex" class="btn btn-primary">Ejecutar Búsqueda</button>
+                    <button id="btnReplaceRegex" class="btn btn-secondary">Simular Reemplazo (Mayúsculas a '[Match]')</button>
+                </div>
+
+                <div class="results-container">
+                    <h4>Resultados del Analizador (RegExp, test(), exec(), replace()):</h4>
+                    <div id="regexStatus" class="regex-status">Esperando entrada...</div>
+                    <div id="regexMatches" class="matches-box"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo-encriptacion" class="app-section hidden">
+            <div class="section-header">
+                <h2>Módulo IV: Algoritmo de Encriptación por Sustitución</h2>
+                <p>Cifrado personalizado basado en reglas definidas con mapeo estricto de caracteres y metadatos.</p>
+            </div>
+
+            <div class="grid-layout">
+                <div class="card">
+                    <h3>Panel de Operación</h3>
+                    <div class="form-group">
+                        <label for="cryptoInput">Texto de Entrada:</label>
+                        <textarea id="cryptoInput" rows="4" placeholder="Escribe el mensaje aquí... Ej. Hola Mundo"></textarea>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="btnEncrypt" class="btn btn-primary">🔒 Encriptar</button>
+                        <button id="btnDecrypt" class="btn btn-success">🔓 Desencriptar</button>
+                    </div>
+                    <div class="form-group margin-top-15">
+                        <label for="cryptoOutput">Texto de Salida:</label>
+                        <textarea id="cryptoOutput" rows="4" readonly></textarea>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Metadatos del Proceso Actual</h3>
+                    <div class="meta-data-box">
+                        <p><strong>Cantidad de caracteres antes:</strong> <span id="metaCountBefore" class="highlight-text">0</span></p>
+                        <p><strong>Cantidad de caracteres después:</strong> <span id="metaCountAfter" class="highlight-text">0</span></p>
+                        <p><strong>Fecha/Hora Registro:</strong> <span id="metaTimestamp" class="text-muted">N/A</span></p>
+                    </div>
+                    <h3 class="margin-top-20">Reglas Aplicadas</h3>
+                    <table class="table-mini">
+                        <thead>
+                            <tr><th>Original</th><th>Sustitución</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>A / a</td><td>@</td></tr>
+                            <tr><td>E / e</td><td>#</td></tr>
+                            <tr><td>I / i</td><td>&</td></tr>
+                            <tr><td>O / o</td><td>*</td></tr>
+                            <tr><td>U / u</td><td>%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo-cookies" class="app-section hidden">
+            <div class="section-header">
+                <h2>Módulo V: Consola de Gestión Avanzada de Cookies</h2>
+                <p>Inspecciona, manipula y elimina de forma directa las variables de almacenamiento HTTP en el cliente.</p>
+            </div>
+
+            <div class="grid-layout">
+                <div class="card">
+                    <h3>Cookies Activas en el Sistema</h3>
+                    <div class="table-responsive">
+                        <table id="cookiesTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Clave (Name)</th>
+                                    <th>Valor (Value)</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-buttons margin-top-15">
+                        <button id="btnRefreshCookies" class="btn btn-secondary">🔄 Actualizar Lista</button>
+                        <button id="btnClearAllCookies" class="btn btn-danger">⚠️ Eliminar Todas las Cookies</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Modificar / Forzar Cookie</h3>
+                    <form id="cookieForm" novalidate>
+                        <div class="form-group">
+                            <label for="cookieKey">Nombre de la Cookie:</label>
+                            <input type="text" id="cookieKey" placeholder="Ej. nombre_usuario" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cookieValue">Valor:</label>
+                            <input type="text" id="cookieValue" placeholder="Ej. Adriana" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Guardar / Modificar Cookie</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo-storage" class="app-section hidden">
+            <div class="section-header">
+                <h2>Módulo VI & VIII: Explorador de Persistencia (Web Storage)</h2>
+                <p>Administración completa de los datos de sesión y datos persistentes a largo plazo.</p>
+            </div>
+
+            <div class="tabs-container">
+                <div class="card">
+                    <div class="storage-header-actions">
+                        <h3>Gestor CRUD - Base de Usuarios (localStorage)</h3>
+                        <button id="btnExportJSON" class="btn btn-secondary btn-sm">📥 Exportar base de datos a JSON</button>
+                    </div>
+
+                    <div class="search-box" style="margin-top: 15px;">
+                        <input type="text" id="searchStorageInput" placeholder="Buscar usuario (Agregar, Editar, Buscar, Eliminar)..." style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="localStorageTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Nombre Completo</th>
+                                    <th>DPI</th>
+                                    <th>Carrera</th>
+                                    <th>Email</th>
+                                    <th>Teléfono</th>
+                                    <th>Contraseña (Hash)</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card margin-top-20">
+                    <h3>Métricas de Rastreo de Sesión (sessionStorage)</h3>
+                    <p class="text-muted text-sm">Los datos inferiores se destruyen automáticamente al cerrar la pestaña o el navegador por completo.</p>
+                    <div class="grid-metrics">
+                        <div class="metric-box">
+                            <span class="metric-val" id="sessionTime">0s</span>
+                            <span class="metric-lbl">Tiempo de Permanencia</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="sessionPages">1</span>
+                            <span class="metric-lbl">Número de páginas visitadas</span>
+                        </div>
+                    </div>
+
+                    <h4 class="margin-top-15">Acciones realizadas en esta sesión:</h4>
+                    <div class="log-container" id="sessionLogs">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo-dashboard" class="app-section hidden">
+            <div class="section-header">
+                <h2>Módulo VII: Panel de Analíticas Administrativas (Dashboard)</h2>
+                <p>Auditoría en tiempo real del estado lógico, volumetría de almacenamiento y logs globales.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon color-blue">👥</div>
+                    <div class="stat-info">
+                        <h3 id="statUsersCount">0</h3>
+                        <p>Usuarios registrados</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon color-orange">🍪</div>
+                    <div class="stat-info">
+                        <h3 id="statCookiesCount">0</h3>
+                        <p>Número de cookies</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon color-green">💾</div>
+                    <div class="stat-info">
+                        <h3 id="statLocalCount">0</h3>
+                        <p>Elementos en localStorage</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon color-purple">⏱️</div>
+                    <div class="stat-info">
+                        <h3 id="statSessionCount">0</h3>
+                        <p>Elementos en sessionStorage</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon color-red">🔒</div>
+                    <div class="stat-info">
+                        <h3 id="statCryptoCount">0</h3>
+                        <p>Cantidad de textos encriptados</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card margin-top-20">
+                <h3>Reporte Automático de Auditoría</h3>
+                <div class="table-responsive">
+                    <table id="dashboardReportTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Carrera</th>
+                                <th>Fecha de registro</th>
+                                <th>Último acceso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo-contacto" class="app-section hidden">
+            <div class="section-header">
+                <h2>Módulo XI: Formulario de Contacto Funcional</h2>
+                <p>Envía tus dudas o reportes de soporte técnico directamente al equipo de administración.</p>
+            </div>
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <h3>Formulario de Soporte</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contName">Nombre:</label>
+                        <input type="text" id="contName" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contEmail">Correo de Contacto:</label>
+                        <input type="email" id="contEmail" placeholder="tu@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contMessage">Mensaje o Comentario:</label>
+                        <textarea id="contMessage" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Enviar Mensaje</button>
+                </form>
+                <div id="contactFeedback" style="margin-top: 15px; text-align: center; font-weight: bold; color: var(--color-success);"></div>
+            </div>
+        </section>
+
+    </main>       
+
+    <footer class="main-footer">
+        <p>&copy; 2026 SecureWeb Manager. Proyecto Académico de Ingeniería del Software. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="validaciones.js"></script>
+    <script src="cookies.js"></script>
+    <script src="storage.js"></script>
+    <script src="seguridad.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
